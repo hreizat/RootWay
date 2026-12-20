@@ -17,7 +17,7 @@ A proxy client for Android that works as a VPN, without root. It sends the traff
 - **Routing:** custom domain and IP rules, plus smart routing that connects directly to sites in a chosen country
 - **Custom DNS:** an IP address or a DNS-over-HTTPS URL
 - **Status:** checks that the proxy really answers, and restarts the engine if it stops
-- **Quick Settings tile** to connect and disconnect
+- **Quick Settings tile** to connect and disconnect (Android 7 and newer)
 - **Languages:** English and Arabic, light and dark themes
 - **No ads or analytics.** Servers and passwords are stored encrypted with a key in the Android Keystore.
 
@@ -25,11 +25,13 @@ Masar does not provide or sell proxy servers.
 
 ## Requirements
 
-Android 8.0 (API 26) or newer, on an ARM device (`arm64-v8a` or `armeabi-v7a`).
+Android 6.0 (API 23) or newer, on ARM or Intel/AMD devices and emulators (`arm64-v8a`, `armeabi-v7a`, `x86_64`, `x86`).
 
 ## Install
 
-1. Download `Masar-1.0.1.apk` from the **Releases** page of this repository.
+1. Open the **Releases** page of this repository and download one file:
+   - `Masar-1.0.2-arm64.apk` (smaller) for most modern phones
+   - `Masar-1.0.2.apk` for every supported device, if you are not sure
 2. Open it on the phone and allow installation from this source when Android asks.
 
 ## Usage
@@ -66,7 +68,9 @@ What to expect:
 | SOCKS5, UDP | Did not work in the test setup; not confirmed |
 | ShadowsocksR | Configuration accepted by the engine; no live connection tested |
 | Link and subscription parsing | Unit tests |
-| Subscription download, QR scanning, 32-bit devices | Not tested |
+| Android 6 to 12, 15 and 16 | Supported, not tested |
+| 32-bit and Intel/AMD devices | Supported, not tested |
+| Subscription download, QR scanning | Not tested |
 
 Reports from physical devices are welcome.
 
