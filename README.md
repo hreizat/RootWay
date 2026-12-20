@@ -30,8 +30,8 @@ Android 6.0 (API 23) or newer, on ARM or Intel/AMD devices and emulators (`arm64
 ## Install
 
 1. Open the **Releases** page of this repository and download one file:
-   - `Masar-1.0.2-arm64.apk` (smaller) for most modern phones
-   - `Masar-1.0.2.apk` for every supported device, if you are not sure
+   - `RootWay-1.0.3-arm64.apk` (smaller) for most modern phones
+   - `RootWay-1.0.3.apk` for every supported device, if you are not sure
 2. Open it on the phone and allow installation from this source when Android asks.
 
 ## Usage
