@@ -2,7 +2,7 @@
 
 [العربية](README.ar.md)
 
-A proxy client for Android that works as a VPN, without root. It sends the traffic of the apps on the device through a server you choose, including an intercepting proxy such as Burp Suite for testing your own apps.
+A proxy client for Android that works as a VPN, without root. It sends the traffic of the apps on the device through a server you choose, including an inspection proxy on your computer for testing your own apps.
 
 <p>
   <img src="docs/images/home.png" width="260" alt="Home screen, connected (Arabic)">
@@ -30,8 +30,8 @@ Android 6.0 (API 23) or newer, on ARM or Intel/AMD devices and emulators (`arm64
 ## Install
 
 1. Open the **Releases** page of this repository and download one file:
-   - `RootWay-1.0.3-arm64.apk` (smaller) for most modern phones
-   - `RootWay-1.0.3.apk` for every supported device, if you are not sure
+   - `RootWay-1.0.4-arm64.apk` (smaller) for most modern phones
+   - `RootWay-1.0.4.apk` for every supported device, if you are not sure
 2. Open it on the phone and allow installation from this source when Android asks.
 
 ## Usage
@@ -42,21 +42,20 @@ Android 6.0 (API 23) or newer, on ARM or Intel/AMD devices and emulators (`arm64
 
 If you change the server or the rules while connected, tap **Reconnect to apply changes**.
 
-### Inspecting traffic with Burp Suite
+### Inspecting traffic with a proxy on your computer
 
 Only inspect apps and devices that you own or are authorized to test.
 
-1. In Burp, open **Proxy settings** and add a listener on your computer's LAN address, for example port `8080`.
-2. In RootWay, add an **HTTP** proxy with that address and port, then connect. The phone and the computer must be on the same network.
-3. Keep **Smart routing** off, because it lets some sites bypass the proxy.
-4. Install Burp's CA certificate on the device to read HTTPS content.
+1. On the computer, make your inspection proxy listen on its LAN address, not only on 127.0.0.1, for example on port `8080`.
+2. In RootWay, type that address and port in the **Inspection proxy** card on the Home screen and tap **Connect to proxy**. Both devices must be on the same network. RootWay checks that the proxy answers before it connects.
+3. Install the proxy's CA certificate on the device to read HTTPS content. Without it, turn off **Send HTTPS to the proxy**: apps keep working, and the proxy sees only unencrypted HTTP.
 
 What to expect:
 
 - Since Android 7, most apps do not trust certificates added by the user. Allow them in a debug build with a [network security configuration](https://developer.android.com/privacy-and-security/security-config), or use a rooted test device with the certificate in the system store.
 - Apps that pin their certificates refuse the connection.
 - HTTP proxies cannot carry UDP. RootWay blocks that traffic instead of letting it bypass the proxy.
-- Local network addresses are reached directly, unless you add a custom rule for them.
+- Local network servers are also reached through the inspection proxy. With other proxies they are reached directly, unless you add a custom rule.
 
 ## Testing status
 
