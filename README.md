@@ -32,8 +32,6 @@ Android 8.0 (API 26) or newer, on an ARM device (`arm64-v8a` or `armeabi-v7a`).
 1. Download `Masar-1.0.1.apk` from the **Releases** page of this repository.
 2. Open it on the phone and allow installation from this source when Android asks.
 
-SHA-256: `ddbd19d33738787440e318b1f2cef1615b06c0172203c854fe654de8e3848fc1`
-
 ## Usage
 
 1. Open **Proxies**, tap **+** and add a server.
