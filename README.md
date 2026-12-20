@@ -1,0 +1,82 @@
+# Masar
+
+[العربية](README.ar.md)
+
+A proxy client for Android that works as a VPN, without root. It sends the traffic of the apps on the device through a server you choose, including an intercepting proxy such as Burp Suite for testing your own apps.
+
+<p>
+  <img src="docs/images/home.png" width="260" alt="Home screen, connected (Arabic)">
+  <img src="docs/images/settings.png" width="260" alt="Settings screen (Arabic)">
+</p>
+
+## Features
+
+- **Protocols:** Shadowsocks (with simple-obfs and v2ray-plugin options), ShadowsocksR, SOCKS5, HTTP and HTTPS proxies
+- **Import:** QR code (camera or image), clipboard, `ss://` and `ssr://` links, manual input
+- **Subscriptions:** link lists, Base64 and SIP008 over HTTPS, with a daily refresh when the app opens
+- **Routing:** custom domain and IP rules, plus smart routing that connects directly to sites in a chosen country
+- **Custom DNS:** an IP address or a DNS-over-HTTPS URL
+- **Status:** checks that the proxy really answers, and restarts the engine if it stops
+- **Quick Settings tile** to connect and disconnect
+- **Languages:** English and Arabic, light and dark themes
+- **No ads or analytics.** Servers and passwords are stored encrypted with a key in the Android Keystore.
+
+Masar does not provide or sell proxy servers.
+
+## Requirements
+
+Android 8.0 (API 26) or newer, on an ARM device (`arm64-v8a` or `armeabi-v7a`).
+
+## Install
+
+1. Download `Masar-1.0.1.apk` from the **Releases** page of this repository.
+2. Open it on the phone and allow installation from this source when Android asks.
+
+SHA-256: `ddbd19d33738787440e318b1f2cef1615b06c0172203c854fe654de8e3848fc1`
+
+## Usage
+
+1. Open **Proxies**, tap **+** and add a server.
+2. Select it, go to **Home** and tap the large button.
+3. Accept Android's VPN request the first time.
+
+If you change the server or the rules while connected, tap **Reconnect to apply changes**.
+
+### Inspecting traffic with Burp Suite
+
+Only inspect apps and devices that you own or are authorized to test.
+
+1. In Burp, open **Proxy settings** and add a listener on your computer's LAN address, for example port `8080`.
+2. In Masar, add an **HTTP** proxy with that address and port, then connect. The phone and the computer must be on the same network.
+3. Keep **Smart routing** off, because it lets some sites bypass the proxy.
+4. Install Burp's CA certificate on the device to read HTTPS content.
+
+What to expect:
+
+- Since Android 7, most apps do not trust certificates added by the user. Allow them in a debug build with a [network security configuration](https://developer.android.com/privacy-and-security/security-config), or use a rooted test device with the certificate in the system store.
+- Apps that pin their certificates refuse the connection.
+- HTTP proxies cannot carry UDP. Masar blocks that traffic instead of letting it bypass the proxy.
+- Local network addresses are reached directly, unless you add a custom rule for them.
+
+## Testing status
+
+| Area | Status |
+|---|---|
+| Shadowsocks, TCP and UDP | Tested on Android 14 (emulator) |
+| HTTP proxy | Tested on Android 13 and 14 (emulators) |
+| SOCKS5, TCP | Tested on Android 14 (emulator) |
+| SOCKS5, UDP | Did not work in the test setup; not confirmed |
+| ShadowsocksR | Configuration accepted by the engine; no live connection tested |
+| Link and subscription parsing | Unit tests |
+| Subscription download, QR scanning, 32-bit devices | Not tested |
+
+Reports from physical devices are welcome.
+
+## Third-party components
+
+| Component | License |
+|---|---|
+| [mihomo v1.19.35](https://github.com/MetaCubeX/mihomo/tree/v1.19.35) (unmodified, runs as a separate process) | [GPL-3.0](licenses/GPL-3.0.txt) |
+| [meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) (`geoip.metadb`) | [GPL-3.0](licenses/GPL-3.0.txt) |
+| [ZXing Android Embedded](https://github.com/journeyapps/zxing-android-embedded) | Apache-2.0 |
+| AndroidX and Jetpack Compose | Apache-2.0 |
