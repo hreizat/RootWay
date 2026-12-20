@@ -72,12 +72,3 @@ What to expect:
 | Subscription download, QR scanning | Not tested |
 
 Reports from physical devices are welcome.
-
-## Third-party components
-
-| Component | License |
-|---|---|
-| [mihomo v1.19.35](https://github.com/MetaCubeX/mihomo/tree/v1.19.35) (unmodified, runs as a separate process) | [GPL-3.0](licenses/GPL-3.0.txt) |
-| [meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) (`geoip.metadb`) | [GPL-3.0](licenses/GPL-3.0.txt) |
-| [ZXing Android Embedded](https://github.com/journeyapps/zxing-android-embedded) | Apache-2.0 |
-| AndroidX and Jetpack Compose | Apache-2.0 |
