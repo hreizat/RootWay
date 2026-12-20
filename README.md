@@ -1,4 +1,4 @@
-# Masar
+# RootWay
 
 [العربية](README.ar.md)
 
@@ -21,7 +21,7 @@ A proxy client for Android that works as a VPN, without root. It sends the traff
 - **Languages:** English and Arabic, light and dark themes
 - **No ads or analytics.** Servers and passwords are stored encrypted with a key in the Android Keystore.
 
-Masar does not provide or sell proxy servers.
+RootWay does not provide or sell proxy servers.
 
 ## Requirements
 
@@ -47,7 +47,7 @@ If you change the server or the rules while connected, tap **Reconnect to apply 
 Only inspect apps and devices that you own or are authorized to test.
 
 1. In Burp, open **Proxy settings** and add a listener on your computer's LAN address, for example port `8080`.
-2. In Masar, add an **HTTP** proxy with that address and port, then connect. The phone and the computer must be on the same network.
+2. In RootWay, add an **HTTP** proxy with that address and port, then connect. The phone and the computer must be on the same network.
 3. Keep **Smart routing** off, because it lets some sites bypass the proxy.
 4. Install Burp's CA certificate on the device to read HTTPS content.
 
@@ -55,7 +55,7 @@ What to expect:
 
 - Since Android 7, most apps do not trust certificates added by the user. Allow them in a debug build with a [network security configuration](https://developer.android.com/privacy-and-security/security-config), or use a rooted test device with the certificate in the system store.
 - Apps that pin their certificates refuse the connection.
-- HTTP proxies cannot carry UDP. Masar blocks that traffic instead of letting it bypass the proxy.
+- HTTP proxies cannot carry UDP. RootWay blocks that traffic instead of letting it bypass the proxy.
 - Local network addresses are reached directly, unless you add a custom rule for them.
 
 ## Testing status
